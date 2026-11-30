@@ -1,0 +1,22 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the processing core
+        run: cargo test -p ec-core --locked
+      - name: Build the interface
+        working-directory: app
+        run: |
+          npm ci
+          npm run build

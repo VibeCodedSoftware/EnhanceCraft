@@ -1,0 +1,13 @@
+[package]
+name = "ec-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "ec"
+path = "src/main.rs"
+
+[dependencies]
+ec-core = { path = "../ec-core" }
+anyhow = "1"
+serde_json = "1"
